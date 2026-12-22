@@ -1,138 +1,143 @@
-Customer Shopping Behavior Analysis
-Project Overview
+# Customer Shopping Behavior Analysis
+
+## Project Overview
 
 This project focuses on analyzing customer shopping behavior to uncover meaningful insights into purchasing patterns, customer preferences, subscription trends, and revenue generation.
 
-The project follows an end-to-end data analytics workflow using Python, PostgreSQL, SQL, and Power BI. It transforms raw customer shopping data into actionable business insights through data cleaning, exploratory data analysis, SQL queries, and interactive dashboard development.
+The project follows an end-to-end data analytics workflow using Python, PostgreSQL, SQL, and Power BI. It transforms raw customer shopping data into actionable business insights through data cleaning, exploratory data analysis (EDA), SQL queries, and interactive dashboard development.
 
 The primary objective is to understand customer purchasing behavior and help businesses make data-driven decisions related to sales, customer segmentation, discounts, and customer retention.
 
-Project Objectives
-Analyze customer purchasing patterns and preferences.
-Understand revenue contribution across different customer segments.
-Evaluate the impact of discounts and subscription status.
-Identify popular products and product categories.
-Analyze customer reviews and satisfaction ratings.
-Explore customer purchasing frequency and loyalty.
-Build an interactive Power BI dashboard for business insights.
-Dataset
+## Project Objectives
 
-The project uses a customer shopping behavior dataset containing 3,900 customer records and 18 columns.
+- Analyze customer purchasing patterns and preferences.
+- Understand revenue contribution across different customer segments.
+- Evaluate the impact of discounts and subscription status.
+- Identify popular products and product categories.
+- Analyze customer reviews and satisfaction ratings.
+- Explore customer purchasing frequency and loyalty.
+- Build an interactive Power BI dashboard for business insights.
+
+## Dataset
+
+The project uses a customer shopping behavior dataset containing **3,900 customer records and 18 columns**.
 
 The dataset includes the following information:
 
-Customer ID and Age
-Gender
-Purchased Items and Categories
-Purchase Amount (USD)
-Customer Location
-Product Size and Color
-Season
-Review Ratings
-Subscription Status
-Shipping Type
-Discounts Applied
-Previous Purchases
-Payment Methods
-Frequency of Purchases
-Tools & Technologies
-Technology	Purpose
-Python	Data analysis and preprocessing
-Pandas	Data manipulation and cleaning
-PostgreSQL	Database management
-SQL	Business analysis and data extraction
-SQLAlchemy	Database connectivity
-Psycopg2	PostgreSQL connection
-Power BI	Interactive dashboard development
-Jupyter Notebook	Python development environment
-Project Workflow
-1. Data Loading & Exploration (Python)
-Imported the dataset using Pandas.
-Explored dataset structure and dimensions.
-Examined column names and data types.
-Used descriptive statistics to understand numerical and categorical variables.
-Identified missing values and potential data quality issues.
-2. Data Cleaning & Transformation
+- Customer ID and Age
+- Gender
+- Purchased Items and Categories
+- Purchase Amount (USD)
+- Customer Location
+- Product Size and Color
+- Season
+- Review Ratings
+- Subscription Status
+- Shipping Type
+- Discounts Applied
+- Previous Purchases
+- Payment Methods
+- Frequency of Purchases
 
-Performed the following preprocessing operations:
+## Tools & Technologies
 
-Identified 37 missing values in the Review Rating column.
-Handled missing ratings using category-wise median imputation.
-Standardized column names into lowercase with underscores.
-Created age groups using quartile-based segmentation:
-Young Adult
-Adult
-Middle-aged
-Senior
-Converted purchase frequency into numerical days.
-Identified redundant information between Discount Applied and Promo Code Used.
-Removed the redundant Promo Code Used column.
-3. Database Integration (PostgreSQL)
-Connected Python to PostgreSQL using SQLAlchemy and Psycopg2.
-Created the customer_behavior database.
-Loaded the cleaned dataset into a PostgreSQL table named customer.
-Prepared the data for SQL-based business analysis.
-4. SQL Analysis
+| Technology | Purpose |
+| :--- | :--- |
+| Python | Data analysis and preprocessing |
+| Pandas | Data manipulation and cleaning |
+| PostgreSQL | Database management |
+| SQL | Business analysis and data extraction |
+| SQLAlchemy | Database connectivity |
+| Psycopg2 | PostgreSQL connection |
+| Power BI | Interactive dashboard development |
+| Jupyter Notebook | Python development environment |
+
+## Project Workflow
+
+### 1. Data Loading & Exploration (Python)
+
+- Imported the dataset using Pandas.
+- Explored dataset structure and dimensions.
+- Examined column names and data types.
+- Used descriptive statistics to understand numerical and categorical variables.
+- Identified missing values and potential data quality issues.
+
+### 2. Data Cleaning & Transformation
+
+- Identified 37 missing values in the Review Rating column.
+- Handled missing ratings using category-wise median imputation.
+- Standardized column names into lowercase with underscores.
+- Created age groups using quartile-based segmentation.
+- Converted purchase frequency into numerical days.
+- Identified redundant information between Discount Applied and Promo Code Used.
+- Removed the redundant Promo Code Used column.
+
+### 3. Database Integration (PostgreSQL)
+
+- Connected Python to PostgreSQL using SQLAlchemy and Psycopg2.
+- Created the `customer_behavior` database.
+- Loaded the cleaned dataset into a PostgreSQL table named `customer`.
+- Prepared the data for SQL-based business analysis.
+
+### 4. SQL Analysis
 
 Performed business-oriented SQL analysis to answer important questions:
 
-Revenue by Gender: Compared total revenue generated by male and female customers.
-Discount Behavior: Identified customers who used discounts but spent above the average purchase amount.
-Product Ratings: Found the top five products based on average review ratings.
-Shipping Analysis: Compared average purchase amounts across Standard and Express shipping.
-Subscription Analysis: Evaluated average spending and total revenue of subscribed and non-subscribed customers.
-Discount Analysis: Identified products with the highest percentage of discounted purchases.
-Customer Segmentation: Classified customers into New, Returning, and Loyal segments based on previous purchases.
-Product Performance: Identified the top three most purchased products within each category.
-Repeat Customer Analysis: Examined the relationship between repeat purchasing and subscription status.
-Age Group Analysis: Analyzed revenue contribution across different age groups.
+1. **Revenue by Gender:** Compared total revenue generated by male and female customers.
+2. **Discount Behavior:** Identified customers who used discounts but spent above the average purchase amount.
+3. **Product Ratings:** Found the top five products based on average review ratings.
+4. **Shipping Analysis:** Compared average purchase amounts across Standard and Express shipping.
+5. **Subscription Analysis:** Evaluated average spending and total revenue of subscribed and non-subscribed customers.
+6. **Discount Analysis:** Identified products with the highest percentage of discounted purchases.
+7. **Customer Segmentation:** Classified customers into New, Returning, and Loyal segments based on previous purchases.
+8. **Product Performance:** Identified the top three most purchased products within each category.
+9. **Repeat Customer Analysis:** Examined the relationship between repeat purchasing and subscription status.
+10. **Age Group Analysis:** Analyzed revenue contribution across different age groups.
 
-SQL Concepts Used:
+**SQL Concepts Used:**
 
-SELECT, WHERE, GROUP BY, ORDER BY
-Aggregate Functions (SUM, AVG, COUNT)
-Subqueries
-CASE Statements
-Common Table Expressions (CTEs)
-Window Functions (ROW_NUMBER)
-Data Type Casting
-5. Power BI Dashboard
+- SELECT, WHERE, GROUP BY, ORDER BY
+- Aggregate Functions (SUM, AVG, COUNT)
+- Subqueries
+- CASE Statements
+- Common Table Expressions (CTEs)
+- Window Functions (ROW_NUMBER)
+- Data Type Casting
+
+### 5. Power BI Dashboard
 
 Developed an interactive Power BI dashboard to present customer shopping insights in a visual and easy-to-understand format.
 
 The dashboard provides a visual representation of:
 
-Customer purchasing behavior
-Sales performance
-Shopping trends
-Customer segmentation
-Revenue analysis
+- Customer purchasing behavior
+- Sales performance
+- Shopping trends
+- Customer segmentation
+- Revenue analysis
 
-Dashboard File: Customer Behavior Dashboard.pbix
+**Dashboard File:** `Customer Behavior Dashboard.pbix`
 
-Dashboard Preview
+## Dashboard Preview
 
 The Power BI dashboard file is included in the repository.
 
-To view the dashboard, download Customer Behavior Dashboard.pbix and open it using Power BI Desktop.
+To view the dashboard, download `Customer Behavior Dashboard.pbix` and open it using Power BI Desktop.
 
-Key Business Questions & Insights
+## Key Business Questions
 
-The analysis focuses on answering the following business questions:
+- Which customer segments contribute the most revenue?
+- How do purchasing patterns differ by gender and age group?
+- Do subscribed customers generate higher revenue?
+- Which products receive the highest customer ratings?
+- What is the relationship between discounts and purchase amounts?
+- Which product categories have the highest demand?
+- How does customer loyalty relate to purchasing behavior?
+- Which shipping methods are associated with higher average spending?
 
-Which customer segments contribute the most revenue?
-How do purchasing patterns differ by gender and age group?
-Do subscribed customers generate higher revenue?
-Which products receive the highest customer ratings?
-What is the relationship between discounts and purchase amounts?
-Which product categories have the highest demand?
-How does customer loyalty relate to purchasing behavior?
-Which shipping methods are associated with higher average spending?
+## Repository Structure
 
-These findings can help businesses improve customer engagement, optimize promotional strategies, and understand purchasing preferences.
-
-Repository Structure
-text
+```text
 customer_behavior_analysis/
 │
 ├── customer_shopping_behavior.csv
@@ -141,69 +146,75 @@ customer_behavior_analysis/
 ├── Customer Behavior Dashboard.pbix
 └── README.md
 
-How to Run the Project
-Step 1: Clone the Repository
-bash
+## How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/AryanshKshetri/customer_behavior_analysis.git
+```
 
-Step 2: Navigate to the Project Directory
-bash
+### 2. Navigate to the Project Directory
+
+```bash
 cd customer_behavior_analysis
+```
 
-Step 3: Install Required Libraries
-bash
+### 3. Install Required Libraries
+
+```bash
 pip install pandas sqlalchemy psycopg2-binary jupyter
+```
 
-Step 4: Set Up PostgreSQL
-Install and open PostgreSQL.
-Create a database named customer_behavior.
-Configure your PostgreSQL connection credentials.
-Update the database connection settings in the notebook using environment variables rather than hardcoding credentials.
-Step 5: Run the Python Notebook
-bash
+### 4. Set Up PostgreSQL
+
+1. Install and open PostgreSQL.
+2. Create a database named `customer_behavior`.
+3. Configure your PostgreSQL connection credentials.
+4. Update the database connection settings in the notebook.
+
+### 5. Run the Python Notebook
+
+```bash
 jupyter notebook customer_behavior_analysis.ipynb
-
+```
 
 Execute the notebook cells sequentially to explore, clean, transform, and load the dataset into PostgreSQL.
 
-Step 6: Execute SQL Queries
-Open customer_behavior_sql_queries.sql.
-Connect to the customer_behavior database.
-Execute the queries to reproduce the business analysis.
-Step 7: Open the Power BI Dashboard
-Download Customer Behavior Dashboard.pbix.
-Open it using Power BI Desktop.
-Configure the data connection if required.
-Refresh the data to explore the dashboard.
-Business Impact
+### 6. Execute SQL Queries
 
-This project demonstrates how customer shopping data can be transformed into useful business intelligence.
+1. Open `customer_behavior_sql_queries.sql`.
+2. Connect to the `customer_behavior` database.
+3. Execute the queries to reproduce the business analysis.
 
-The analysis supports business decision-making in the following areas:
+### 7. Open the Power BI Dashboard
 
-Customer segmentation and retention.
-Revenue and sales performance analysis.
-Product performance evaluation.
-Discount and promotional strategy analysis.
-Customer satisfaction monitoring.
-Purchasing behavior analysis.
-Skills Demonstrated
-Data Analytics
-Data Cleaning & Preprocessing
-Exploratory Data Analysis (EDA)
-Python & Pandas
-PostgreSQL Database Management
-Advanced SQL Queries
-Data Transformation
-Customer Segmentation
-Business Intelligence
-Power BI Dashboard Development
-Data-Driven Decision Making
-Author
+1. Download `Customer Behavior Dashboard.pbix`.
+2. Open it using Power BI Desktop.
+3. Configure the data connection if required.
+4. Refresh the data to explore the dashboard.
 
-Aryansh Kshetri
+---
 
-GitHub: AryanshKshetri
-Project Repository: Customer Behavior Analysis
+## Skills Demonstrated
 
-If you find this project useful, feel free to star the repository.
+- Data Analytics
+- Data Cleaning & Preprocessing
+- Exploratory Data Analysis (EDA)
+- Python & Pandas
+- PostgreSQL Database Management
+- Advanced SQL Queries
+- Data Transformation
+- Customer Segmentation
+- Business Intelligence
+- Power BI Dashboard Development
+- Data-Driven Decision Making
+
+---
+
+## Author
+
+**Aryansh Kshetri**
+
+- **GitHub:** [AryanshKshetri](https://github.com/AryanshKshetri)
+- **Project Repository:** [Customer Behavior Analysis](https://github.com/AryanshKshetri/customer_behavior_analysis)
